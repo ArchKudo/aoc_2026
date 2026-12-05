@@ -6,7 +6,16 @@ platforms = ["linux-64"]
 version = "0.1.0"
 
 [tasks]
+test = { cmd = "pytest --hypothesis-show-statistics" }
+lint = { cmd = "ty check . && ruff check ." }
+format = { cmd = "ruff format ." }
+
 
 [dependencies]
 python = ">=3.15.2,<3.16"
 polars = ">=2.2.0,<3"
+numpy = ">=2.5.5,<3"
+
+[pypi-dependencies]
+ty = ">=1.1.0, <2"
+ruff = ">=0.17.6, <0.18"

@@ -1,8 +1,8 @@
-
 seed = "roygbv"
 rear = "rvbgyo"
-sord = {v: i for i,v in enumerate(list(seed))}
-rord = {v: i for i,v in enumerate(list(rear))}
+sord = {v: i for i, v in enumerate(list(seed))}
+rord = {v: i for i, v in enumerate(list(rear))}
+
 
 def trvl(prg: str) -> int:
     sort = "r" + "".join((sorted(prg, key=lambda x: rord[x])))
@@ -10,7 +10,7 @@ def trvl(prg: str) -> int:
 
     for i, cur in enumerate(sort[:-1]):
         cur_pos = sord[cur]
-        nex_pos = sord[sort[i+1]]
+        nex_pos = sord[sort[i + 1]]
         diff = nex_pos - cur_pos
 
         if diff == 0:
@@ -22,7 +22,7 @@ def trvl(prg: str) -> int:
 
     return sum
 
-    
+
 def main():
     try:
         with open("data/2.in", "r") as f:
@@ -30,6 +30,7 @@ def main():
     except FileNotFoundError:
         for i in ["rybryb", "vrvbvg", "groovyyoyo", "roygbvroygbvroygbv"]:
             print(i, trvl(i))
+
 
 if __name__ == "__main__":
     main()
