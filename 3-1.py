@@ -86,15 +86,15 @@ for hash in row
 """
 
 
-def sqrs(arr: np.array) -> int:
+def sqrs(arr: np.ndarray) -> int:
 
-    trees = np.argwhere(arr==1)
+    trees = np.argwhere(arr == 1)
     # print(trees)
 
     count = 0
 
     for i in range(len(trees)):
-        for j in range(i+1, len(trees)):
+        for j in range(i + 1, len(trees)):
             cur = trees[i]
             dia = trees[j]
 
@@ -103,23 +103,21 @@ def sqrs(arr: np.array) -> int:
 
             if dr == dc and dr != 0:
                 # print(cur, dia, dr, dc)
-                r = np.array([cur[0], cur[1]+dr])
-                d = np.array([cur[0]+dc, cur[1]])
+                r = np.array([cur[0], cur[1] + dr])
+                d = np.array([cur[0] + dc, cur[1]])
 
                 # print(r,d)
 
-                if (np.any(np.all(trees == r, axis=1)) and
-                    np.any(np.all(trees == d, axis=1))):
-                        print(cur,dia,r,d,dr,dc)
-                        count += 1
+                if np.any(np.all(trees == r, axis=1)) and np.any(
+                    np.all(trees == d, axis=1)
+                ):
+                    print(cur, dia, r, d, dr, dc)
+                    count += 1
 
     return count
 
-                
-    
 
-
-def conv(naksha: str) -> np.array:
+def conv(naksha: str) -> np.ndarray:
 
     return np.array(
         [

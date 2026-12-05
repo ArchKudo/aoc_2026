@@ -5,7 +5,7 @@ def mul_least_common(lst: list[int]) -> int:
 
     s = pl.Series("ints", lst)
 
-    return s.value_counts().sort("count").limit(3)["ints"].product()
+    return int(s.value_counts().sort("count").limit(3)["ints"].product())
 
 
 def main():

@@ -1,5 +1,3 @@
-import polars as pl
-
 seed = "roygbv"
 ord = {v: i for i, v in enumerate(list(seed))}
 

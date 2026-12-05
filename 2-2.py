@@ -5,7 +5,7 @@ rord = {v: i for i, v in enumerate(list(rear))}
 
 
 def trvl(prg: str) -> int:
-    sort = "r" + "".join((sorted(prg, key=lambda x: rord[x])))
+    sort = "r" + "".join(sorted(prg, key=lambda x: rord[x]))
     sum = 0
 
     for i, cur in enumerate(sort[:-1]):
