@@ -1,5 +1,5 @@
-from itertools import product
 import re
+from itertools import product
 
 eg = "[9] [*9] [/2] [1->9] [oct] [bksp]"
 rl = "[*5] [oct] [7] [0->9] [bksp] [8] [1->9] [/3] [*6]"
@@ -13,6 +13,7 @@ rl = "[*5] [oct] [7] [0->9] [bksp] [8] [1->9] [/3] [*6]"
 [bksp]: When pressed, removes the rightmost digit of the displayed value. (If the displayed value only had one digit, the value becomes 0 instead.) If the screen currently shows 26, pushing [bksp] would change the value to 2; pushing [bksp] a second time would change the value to 0, and pushing [bksp] again would leave the value as 0.
 """
 
+
 def op(cmd: str, cur: int) -> int:
 
     match cmd:
@@ -20,55 +21,45 @@ def op(cmd: str, cur: int) -> int:
             return int(str(cur)[:-1] or 0)
         case "oct":
             return int(oct(cur)[2:])
-        case c if '->' in c:
+        case c if "->" in c:
             l, r = c.split("->")
             return int(str(cur).replace(l, r))
-        case c if '/' in c:
+        case c if "/" in c:
             return cur // int(c[1:])
-        case c if '*' in c:
+        case c if "*" in c:
             return cur * int(c[1:])
         case c if c.isdigit():
             return int(str(cur) + c)
 
-    print("No matches")
     return cur
-    
 
-def parse(cmds: tuple[str]) -> int:
-    sum = int(cmds[0])
 
-    for i in cmds[1:]:
+def parse(cmds: tuple[str, ...]) -> int:
+    sum = 0
+    for i in cmds:
         sum = op(i, sum)
 
     return sum
 
-    
 
 def agg(cmds: list[str]) -> int:
-    n = len(cmds)
-
-    fs = [cmd for cmd in cmds if re.fullmatch(r"\d+", cmd)]
-    print(fs)
-
-    valids = [(f, *p) for f in fs for x in range(0,3) for p in product(cmds, repeat=x)]
-
+    valids = [p for x in range(4) for p in product(cmds, repeat=x)]
     tot = set()
 
     for cmd in valids:
-        print(cmd, parse(cmd))
+        # print(cmd, parse(cmd))
         tot.add(parse(cmd))
 
-    print(tot)
-
+    # print(tot)
     return sum(tot)
 
-    
 
 def main():
     try:
         with open("data/5.in", "r") as f:
+            # Don't bother with downloading file here
             cmds = re.sub(r"\[|\]", "", f.read()).split()
-            print(cmds)
+            # print(cmds)
             print(agg(cmds))
     except FileNotFoundError:
         cmds = re.sub(r"\[|\]", "", rl).split()
@@ -83,7 +74,7 @@ def main():
         # print(op('*11', 0))
         # print(op('*11', 123))
         # print(op('3', 0))
-        
+
         # print(parse(('9', 'oct', 'bksp')))
         # print(parse(('9', '/2', '/2')))
         # print(parse(("9","/2",)))
@@ -105,6 +96,7 @@ def main():
         # print(parse(("9","*9","9",)))
         # print(parse(("9","9","*9",)))
         # print(parse(("9","9","9",)))
-        
+
+
 if __name__ == "__main__":
     main()
